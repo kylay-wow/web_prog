@@ -1,0 +1,339 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 step registration</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+        margin: 0;
+        padding: 30px;
+        font-family: Arial, sans-serif;
+        background: #f1f5f9;
+        color: #1e293b;
+    }
+
+    .profile-container {
+        max-width: 550px;
+        margin: 40px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    h1, h2 {
+        color: #1e293b;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        font-weight: 600;
+    }
+
+    input:not([type="radio"]):not([type="file"]),
+    select,
+    textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #6366f1;
+    }
+
+    .radio-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    }
+
+    .radio-group label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-weight: normal;
+    }
+
+    input[type="radio"] {
+        accent-color: #6366f1;
+    }
+
+    input[type="file"] {
+        display: block;
+        margin-top: 10px;
+    }
+    button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4f46e5;
+}
+
+button:disabled {
+    background: #a5b4fc;
+    cursor: not-allowed;
+}
+.profile-preview {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.profile-preview h2 {
+    margin-top: 0;
+    color: #6366f1;
+}
+
+.profile-preview p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.profile-preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-top: 15px;
+    border: 3px solid #6366f1;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.skill-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.skill-tag button {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: #4338ca;
+    font-size: 18px;
+    cursor: pointer;
+}
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    function CourseFeedbackForm() {
+        const [formData, setFormData] = useState({
+            studentName: '',
+            studentId: '',
+            rating: '',
+            topics: [],
+            comments: ''
+        });
+
+        const [errors, setErrors] = useState({});
+        const [submitted, setSubmitted] = useState(false);
+
+        const topics = ['HTML', 'CSS', 'JavaScript', 'Git', 'React'];
+        const MAX = 300;
+
+        const requiredFieldsFilled =
+            formData.studentName.trim() !== '' &&
+            formData.studentId.trim() !== '' &&
+            formData.rating !== '';
+
+        function handleChange(e) {
+            const { name, value } = e.target;
+
+            setFormData(prev => ({
+                ...prev,
+                [name]: value
+            }));
+
+            setSubmitted(false);
+        }
+
+        function handleTopicChange(topic) {
+            setFormData(prev => ({
+                ...prev,
+                topics: prev.topics.includes(topic)
+                    ? prev.topics.filter(item => item !== topic)
+                    : [...prev.topics, topic]
+            }));
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            const newErrors = {};
+
+            if (!formData.studentName.trim()) {
+                newErrors.studentName = 'Student name is required';
+            }
+
+            if (!/^\d{8}$/.test(formData.studentId)) {
+                newErrors.studentId = 'Student ID must contain exactly 8 digits';
+            }
+
+            if (!formData.rating) {
+                newErrors.rating = 'Please select a rating';
+            }
+
+            setErrors(newErrors);
+
+            if (Object.keys(newErrors).length === 0) {
+                setSubmitted(true);
+            }
+        }
+
+        return (
+            <div>
+                <h2>Course Feedback Form</h2>
+
+                <form onSubmit={handleSubmit}>
+
+                    {/* Student Name */}
+                    <div>
+                        <label>Student Name</label>
+                        <input
+                            type="text"
+                            name="studentName"
+                            value={formData.studentName}
+                            onChange={handleChange}
+                        />
+                        {errors.studentName && <p>{errors.studentName}</p>}
+                    </div>
+
+                    {/* Student ID */}
+                    <div>
+                        <label>Student ID</label>
+                        <input
+                            type="text"
+                            name="studentId"
+                            value={formData.studentId}
+                            onChange={handleChange}
+                            maxLength={8}
+                        />
+                        {errors.studentId && <p>{errors.studentId}</p>}
+                    </div>
+
+                    {/* Rating */}
+                    <div>
+                        <label>Rating</label>
+
+                        {['5 stars(excellent)', '4 stars', '3 stars', '2 stars', '1 star'].map(rating => (
+                            <label key={rating}>
+                                <input
+                                    type="radio"
+                                    name="rating"
+                                    value={rating}
+                                    checked={formData.rating === rating}
+                                    onChange={handleChange}
+                                />
+                                {rating}
+                            </label>
+                        ))}
+
+                        {errors.rating && <p>{errors.rating}</p>}
+                    </div>
+
+                    {/* Topics Covered Well */}
+                    <div>
+                        <label>Topics Covered Well</label>
+
+                        {topics.map(topic => (
+                            <label key={topic}>
+                                <input
+                                    type="checkbox"
+                                    checked={formData.topics.includes(topic)}
+                                    onChange={() => handleTopicChange(topic)}
+                                />
+                                {topic}
+                            </label>
+                        ))}
+                    </div>
+
+                    {/* Comments */}
+                    <div>
+                        <label>Comments</label>
+                        <textarea
+                            name="comments"
+                            value={formData.comments}
+                            onChange={e => setFormData(prev => ({
+                                ...prev,
+                                comments: e.target.value.slice(0, MAX)
+                            }))}
+                            maxLength={MAX}
+                            placeholder="Share your feedback..."
+                        />
+
+                        <p>{formData.comments.length} / {MAX}</p>
+                    </div>
+
+                    <button
+                        type="submit"
+                        disabled={!requiredFieldsFilled}
+                    >
+                        Submit Feedback
+                    </button>
+
+                </form>
+
+                {submitted && (
+                    <h3>Thank you, {formData.studentName}!</h3>
+                )}
+            </div>
+        );
+    }
+
+
+    ReactDOM.createRoot(document.getElementById('root'))
+      .render(<CourseFeedbackForm/>);
+  </script>
+</body>
+</html>
