@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Router Exercises</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: #edf2f8;
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        h1 {
+            color: #72aaff;
+        }
+
+        h2 {
+            color: #72aaff;
+        }
+
+        .exercise {
+            background: #1b293d;
+            border: 1px solid #34445d;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .answer {
+            background: #0d1522;
+            border-left: 4px solid #72aaff;
+            padding: 16px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        code {
+            color: #f0c674;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>React Router Exercises</h1>
+
+    <!-- EXERCISE 1 -->
+    <section class="exercise">
+        <h2>Exercise 1</h2>
+
+        <p>
+            What does <code>&lt;Link to="/profile"&gt;</code>
+            do differently from <code>&lt;a href="/profile"&gt;</code>
+            in a React SPA?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+
+            Link does not lead to a full page reload for in-app 
+            navigation, while href does. If there is a full page reload, 
+            the React app will lose of React state.
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 2 -->
+    <section class="exercise">
+        <h2>Exercise 2</h2>
+
+        <p>
+            You have a route
+            <code>/products/:productId/reviews/:reviewId</code>.
+            Write the <code>useParams</code> call to read both parameters.
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+            import {useParams} from 'react-router-dom'
+
+            function ProdReview(){
+                const {productId, reviewId} = useParams()
+                return (<p>Review No: {reviewId}, Product No: {productId}</p>)
+            }
+
+            
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 3 -->
+    <section class="exercise">
+        <h2>Exercise 3</h2>
+
+        <p>
+            After a form submission succeeds, you want to redirect the user
+            to <code>/success</code> and prevent them from going back to
+            the form with the browser back button. What navigation call do you make?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+
+            import {useNavigate} from 'react-router-dom'
+            function Submit(){
+                const navigate = useNavigate()
+
+                const handleSubmit = async () => {
+                    await submit(fields)
+                    navigate('/success', {replace: true})
+                }
+            }
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 4 -->
+    <section class="exercise">
+        <h2>Exercise 4</h2>
+
+        <p>
+            What is the purpose of the <code>&lt;Outlet /&gt;</code>
+            component, and where does it go?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+
+            The outlet component goes inside main,
+            it allows a parent componenet to give a shared layout 
+            such as navbar, and the child can render using the 
+            component.
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+</body>
+</html>
