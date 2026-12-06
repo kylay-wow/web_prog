@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14_1 Exercises 1-4</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: #edf2f8;
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        h1 {
+            color: #72aaff;
+        }
+
+        h2 {
+            color: #72aaff;
+        }
+
+        .exercise {
+            background: #1b293d;
+            border: 1px solid #34445d;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .answer {
+            background: #0d1522;
+            border-left: 4px solid #72aaff;
+            padding: 16px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        code {
+            color: #f0c674;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>React Router Exercises</h1>
+
+    <!-- EXERCISE 1 -->
+    <section class="exercise">
+        <h2>Exercise 1</h2>
+
+        <p>
+            Why can't you mark the useEffect callback itself as async?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+            async will return a Promise, but effects must return a 
+            cleanup function or nothing, which is what useEffect expects.
+            
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 2 -->
+    <section class="exercise">
+        <h2>Exercise 2</h2>
+
+        <p>
+            Write a component that fetches post #1 from JSONPlaceholder when it mounts, 
+            and shows the title or an error message.
+        </p>
+
+        <div class="answer">
+            <pre><code>
+                import { useState, useEffect } from 'react'
+
+                function Post() {
+                    const [post, setPost] = useState(null)
+                    const [error, setError] = useState(null)
+                    const [loading, setLoading] = useState(true)
+
+                    useEffect(() => {
+                        fetch('https://jsonplaceholder.typicode.com/posts/1')
+                            .then(response => response.json())
+                            .then(data => {
+                                setPost(data)
+                                setLoading(false)
+                            })
+                            .catch(err => {
+                                setError(err.message)
+                                setLoading(false)
+                            })
+                    }, [])
+
+                    return (
+                        &lt;div&gt;
+                            {loading && &lt;p&gt;Loading...&lt;/p&gt;}
+                            {error && &lt;p&gt;{error}&lt;/p&gt;}
+                            {post && &lt;h2&gt;{post.title}&lt;/h2&gt;}
+                        &lt;/div&gt;
+                    )
+                }
+
+                export default Post
+            </code></pre>
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 3 -->
+    <section class="exercise">
+        <h2>Exercise 3</h2>
+
+        <p>
+            What is the difference between JSON.parse(text) and response.json()?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+
+            JSON.parse(text) would execute in synchronous, and have input as text string,
+            the return value is the Javascript value directly. It pases the JSON string 
+            already in memory. response.json() execute asynchronously, have input as 
+            Fetch API Response object, and returns a Promise. It parses network response stream
+            as JSON, returning a Promise. 
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 4 -->
+    <section class="exercise">
+        <h2>Exercise 4</h2>
+
+        <p>
+            Your fetch succeeds (HTTP 200) but the data looks wrong. You add a console.log and see the response body. 
+            How would you check the status code and content-type programmatically?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+            Check status code: using res.status, and res.ok to check if status is between 200-299
+            Content-type check: using res.headers.get('content-type')
+
+            fetch(url){
+                .then(res => {
+                    console.log(res.status)
+                    console.log(res.ok)
+
+                    const contentType = res.headers.get('content-type')
+                    console.log(contentType)
+
+                    return res.json()
+                })
+            }
+            
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+</body>
+</html>
