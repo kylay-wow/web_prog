@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Router Exercises</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: #edf2f8;
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        h1 {
+            color: #72aaff;
+        }
+
+        h2 {
+            color: #72aaff;
+        }
+
+        .exercise {
+            background: #1b293d;
+            border: 1px solid #34445d;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .answer {
+            background: #0d1522;
+            border-left: 4px solid #72aaff;
+            padding: 16px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        code {
+            color: #f0c674;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Node.js Exercises</h1>
+
+    <!-- EXERCISE 1 -->
+    <section class="exercise">
+        <h2>Exercise 1</h2>
+
+        <p>
+            What is the main difference between readFileSync and readFile?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+
+            readFileSync will block the entire event loop, and 
+            pauses the entire process until done. Preventing
+            Node from handling other requests.
+
+            readFile is nonblocking, allowing Node.js to continue
+            executing other works while waiting for the file
+            operations to complete. 
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 2 -->
+    <section class="exercise">
+        <h2>Exercise 2</h2>
+
+        <p>
+            What is the difference between module.exports and exports in CommonJS?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+            
+            module.exports is the actual object returned by require()
+            and it can be reassigned
+
+            exports is a shortcut reference to modules.exports and can add 
+            properties to the shared object.
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 3 -->
+    <section class="exercise">
+        <h2>Exercise 3</h2>
+
+        <p>
+            Write a Node.js script that reads all files in the current directory and 
+            prints their names and sizes.
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+
+            const fs = require('fs/promises')
+
+            async function main(){
+
+                const fs = await fs.readdir('.', {withFileTypes: true});
+
+                for (const file of files){
+                    if (file.isFile()){
+                        const stats = await fs.stat(file.name);
+                        console.log(file.name, stats.size, 'bytes')
+                    }
+                }
+            }
+
+            main()
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+
+    <!-- EXERCISE 4 -->
+    <section class="exercise">
+        <h2>Exercise 4</h2>
+
+        <p>
+            Why should node_modules be added to .gitignore?
+        </p>
+
+        <div class="answer">
+            <!-- WRITE YOUR ANSWER BELOW -->
+
+            Teammates should run npm install to recreate the node_modules
+            from package.json. the node_modules can contain thousands of files, 
+            making its file size very large, making cloning difficult and slow.
+
+            <!-- WRITE YOUR ANSWER ABOVE -->
+        </div>
+    </section>
+
+</body>
+</html>
